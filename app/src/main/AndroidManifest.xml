@@ -12,6 +12,7 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="true">
         <activity android:name=".WifiAnalyzerActivity" android:exported="false" />
+        <activity android:name=".NetworkDiagnosticsActivity" android:exported="false" />
         <activity android:name=".RouterWebActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
