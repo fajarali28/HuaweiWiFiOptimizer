@@ -35,6 +35,7 @@ class MainActivity : ComponentActivity() {
             OptimizerScreen(
                 onOpenAdmin = { startActivity(Intent(this, RouterWebActivity::class.java)) },
                 onOpenAnalyzer = { startActivity(Intent(this, WifiAnalyzerActivity::class.java)) },
+                onOpenOptimize = { startActivity(Intent(this, WifiAnalyzerActivity::class.java).putExtra("AUTO_OPTIMIZE", true)) },
                 onCheck = { checkRouter() }
             )
         }
@@ -58,6 +59,7 @@ class MainActivity : ComponentActivity() {
 private fun OptimizerScreen(
     onOpenAdmin: () -> Unit,
     onOpenAnalyzer: () -> Unit,
+    onOpenOptimize: () -> Unit,
     onCheck: suspend () -> Boolean
 ) {
     var checking by remember { mutableStateOf(false) }
@@ -82,7 +84,7 @@ private fun OptimizerScreen(
                     }
                     Spacer(Modifier.weight(1f))
                     Surface(color = Panel, shape = RoundedCornerShape(50)) {
-                        Text("v0.2.0", modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = Muted, fontSize = 11.sp)
+                        Text("v0.3.0", modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = Muted, fontSize = 11.sp)
                     }
                 }
 
@@ -126,7 +128,7 @@ private fun OptimizerScreen(
                 Text("AKSES & OPTIMASI", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
                 ActionTile(Icons.Default.Language, "Admin Router", "Buka admin lokal; login dapat diingat aman", onOpenAdmin)
                 ActionTile(Icons.Default.GraphicEq, "Analisis WiFi", "Pindai jaringan sekitar dan rekomendasi kanal", onOpenAnalyzer)
-                ActionTile(Icons.Default.AutoAwesome, "Optimasi Sekali Sentuh", "Akan aktif setelah rekomendasi diuji", null)
+                ActionTile(Icons.Default.AutoAwesome, "Optimasi Sekali Sentuh", "Pindai 2.4/5 GHz lalu siapkan rekomendasi terbaik", onOpenOptimize)
 
                 Spacer(Modifier.weight(1f))
                 Text(
