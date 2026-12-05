@@ -99,8 +99,12 @@ class WifiAnalyzerActivity : ComponentActivity() {
         }
         if (!receiverRegistered) {
             val filter = IntentFilter(WifiManager.SCAN_RESULTS_AVAILABLE_ACTION)
-            if (Build.VERSION.SDK_INT >= 33) registerReceiver(scanReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-            else @Suppress("DEPRECATION") registerReceiver(scanReceiver, filter)
+            if (Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(scanReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("DEPRECATION")
+                registerReceiver(scanReceiver, filter)
+            }
             receiverRegistered = true
         }
         Toast.makeText(this, "Memindai jaringan...", Toast.LENGTH_SHORT).show()
