@@ -150,7 +150,7 @@ class WifiAnalyzerActivity : ComponentActivity() {
     }
 
     @Deprecated("Deprecated Android callback")
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 41 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) requestAndScan()
         else Toast.makeText(this, "Izin lokasi diperlukan oleh Android untuk hasil pemindaian WiFi.", Toast.LENGTH_LONG).show()
