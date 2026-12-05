@@ -31,20 +31,22 @@ private val Muted = Color(0xFF9AA9BD)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { OptimizerScreen(
-            onOpenAdmin = { startActivity(Intent(this, RouterWebActivity::class.java)) },
-            onCheck = { checkRouter() }
-        ) }
+        setContent {
+            OptimizerScreen(
+                onOpenAdmin = { startActivity(Intent(this, RouterWebActivity::class.java)) },
+                onOpenAnalyzer = { startActivity(Intent(this, WifiAnalyzerActivity::class.java)) },
+                onCheck = { checkRouter() }
+            )
+        }
     }
 
     private suspend fun checkRouter(): Boolean = withContext(Dispatchers.IO) {
         try {
-            val connection = (URL("http://192.168.100.1/").openConnection() as HttpURLConnection)
+            val connection = URL("http://192.168.100.1/").openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             connection.connectTimeout = 2500
             connection.readTimeout = 2500
             connection.instanceFollowRedirects = true
-            connection.connect()
             val result = connection.responseCode in 200..399
             connection.disconnect()
             result
@@ -53,7 +55,11 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun OptimizerScreen(onOpenAdmin: () -> Unit, onCheck: suspend () -> Boolean) {
+private fun OptimizerScreen(
+    onOpenAdmin: () -> Unit,
+    onOpenAnalyzer: () -> Unit,
+    onCheck: suspend () -> Boolean
+) {
     var checking by remember { mutableStateOf(false) }
     var connected by remember { mutableStateOf<Boolean?>(null) }
     val scope = rememberCoroutineScope()
@@ -76,7 +82,7 @@ private fun OptimizerScreen(onOpenAdmin: () -> Unit, onCheck: suspend () -> Bool
                     }
                     Spacer(Modifier.weight(1f))
                     Surface(color = Panel, shape = RoundedCornerShape(50)) {
-                        Text("v0.1.0", modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = Muted, fontSize = 11.sp)
+                        Text("v0.2.0", modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), color = Muted, fontSize = 11.sp)
                     }
                 }
 
@@ -118,13 +124,13 @@ private fun OptimizerScreen(onOpenAdmin: () -> Unit, onCheck: suspend () -> Bool
                 }
 
                 Text("AKSES & OPTIMASI", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-                ActionTile(Icons.Default.Language, "Admin Router", "Buka halaman admin lokal Huawei", onOpenAdmin)
-                ActionTile(Icons.Default.GraphicEq, "Analisis WiFi", "Pemindaian jaringan dan kanal — tahap berikutnya", null)
-                ActionTile(Icons.Default.AutoAwesome, "Optimasi Sekali Sentuh", "Rekomendasi berdasarkan kondisi jaringan — tahap berikutnya", null)
+                ActionTile(Icons.Default.Language, "Admin Router", "Buka admin lokal; login dapat diingat aman", onOpenAdmin)
+                ActionTile(Icons.Default.GraphicEq, "Analisis WiFi", "Pindai jaringan sekitar dan rekomendasi kanal", onOpenAnalyzer)
+                ActionTile(Icons.Default.AutoAwesome, "Optimasi Sekali Sentuh", "Akan aktif setelah rekomendasi diuji", null)
 
                 Spacer(Modifier.weight(1f))
                 Text(
-                    "Perubahan konfigurasi akan meminta konfirmasi sebelum diterapkan. Pastikan ponsel terhubung ke WiFi router.",
+                    "Pemindaian memerlukan izin lokasi Android. Data scan diproses di perangkat. Perubahan router akan meminta konfirmasi.",
                     color = Muted, fontSize = 11.sp, lineHeight = 16.sp
                 )
                 Text("HUAWEI WIFI OPTIMIZER  •  PROJECT PREVIEW", color = Muted.copy(alpha = .65f), fontSize = 9.sp, letterSpacing = 1.sp)
