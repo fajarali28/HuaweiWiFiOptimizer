@@ -19,6 +19,7 @@ import org.json.JSONObject
 
 class RouterWebActivity : ComponentActivity() {
     private lateinit var webView: WebView
+    private var credentialsDialogVisible = false
     private val routerUrl = "http://192.168.100.1/"
     private val prefs by lazy {
         val key = MasterKey.Builder(this).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build()
@@ -65,7 +66,7 @@ class RouterWebActivity : ComponentActivity() {
         val username = prefs.getString("username", null)
         val password = prefs.getString("password", null)
         if (username.isNullOrBlank() || password.isNullOrBlank()) {
-            if (!isFinishing) askForCredentials()
+            if (!isFinishing && !credentialsDialogVisible) askForCredentials()
             return
         }
         val userJs = JSONObject.quote(username)
@@ -99,6 +100,8 @@ class RouterWebActivity : ComponentActivity() {
     }
 
     private fun askForCredentials() {
+        if (credentialsDialogVisible || isFinishing) return
+        credentialsDialogVisible = true
         val username = EditText(this).apply {
             hint = "Username router"
             inputType = InputType.TYPE_CLASS_TEXT
@@ -126,7 +129,10 @@ class RouterWebActivity : ComponentActivity() {
                 } else Toast.makeText(this, "Username dan password tidak boleh kosong.", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Batal", null)
-            .show()
+            .create().also { dialog ->
+                dialog.setOnDismissListener { credentialsDialogVisible = false }
+                dialog.show()
+            }
     }
 
     @Deprecated("Deprecated in Android API")
