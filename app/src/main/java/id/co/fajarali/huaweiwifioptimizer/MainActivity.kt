@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
                 onOpenAdmin = { startActivity(Intent(this, RouterWebActivity::class.java)) },
                 onOpenAnalyzer = { startActivity(Intent(this, WifiAnalyzerActivity::class.java)) },
                 onOpenOptimize = { startActivity(Intent(this, WifiAnalyzerActivity::class.java).putExtra("AUTO_OPTIMIZE", true)) },
+                onOpenDiagnostics = { startActivity(Intent(this, NetworkDiagnosticsActivity::class.java)) },
                 onCheck = { checkRouter() }
             )
         }
@@ -60,6 +61,7 @@ private fun OptimizerScreen(
     onOpenAdmin: () -> Unit,
     onOpenAnalyzer: () -> Unit,
     onOpenOptimize: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     onCheck: suspend () -> Boolean
 ) {
     var checking by remember { mutableStateOf(false) }
@@ -129,6 +131,7 @@ private fun OptimizerScreen(
                 ActionTile(Icons.Default.Language, "Admin Router", "Buka admin lokal; login dapat diingat aman", onOpenAdmin)
                 ActionTile(Icons.Default.GraphicEq, "Analisis WiFi", "Pindai jaringan sekitar dan rekomendasi kanal", onOpenAnalyzer)
                 ActionTile(Icons.Default.AutoAwesome, "Optimasi Sekali Sentuh", "Pindai 2.4/5 GHz lalu siapkan rekomendasi terbaik", onOpenOptimize)
+                ActionTile(Icons.Default.Speed, "Speed Test & Ping", "Ukur kecepatan dan respons sosmed, game, streaming", onOpenDiagnostics)
 
                 Spacer(Modifier.weight(1f))
                 Text(
